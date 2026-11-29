@@ -315,7 +315,7 @@ const BODY = [
 
   // 6
   h1("6 Models"),
-  body("With the features fixed, Steps 7 to 11 compare seven models. All of them predict log price on the same five folds and train without the two outliers, so only the model changes."),
+  body("With the features fixed, Steps 7 to 11 compare seven models. All of them predict log price on the same five folds and train without the two outliers. Six of them use the same Step 6 features and Pipeline as Ridge. CatBoost is the exception: it handles text categories itself, so it gets the Step 4 features without the log, scaling or one-hot encoding (Section 6.3). Its score therefore reflects both the model and its own preprocessing."),
   h2("6.1 Linear models: Ridge, Lasso and ElasticNet"),
   body("A linear model predicts the log price as a weighted sum of the features. With 324 columns after one-hot encoding and many overlapping features (Section 2.2), plain linear regression can give large, unstable weights. Ridge, Lasso and ElasticNet add a penalty for large weights. Ridge penalises squared weights and shrinks all of them a little. Lasso penalises absolute weights, which can set some weights to exactly zero and so removes features. ElasticNet mixes the two. We tuned the penalty strength alpha for each model."),
   body("Lasso (0.1255) beat Ridge (0.1277). It kept 107 of the 324 columns and set the rest to zero. In a small test, we added a column of random noise next to OverallQual and GrLivArea: Ridge gave the noise a small weight (−0.0036), and Lasso set it to 0."),
@@ -482,7 +482,7 @@ const APPX = [
     ],
     [900, 4600, 1600, 2400], ["c", "l", "c", "l"]),
   h1("Appendix C. Code excerpts"),
-  body("Kaggle notebook: [link]. The excerpts below are copied from the notebook."),
+  body(`Kaggle notebook: ${TEAM && TEAM.notebook ? TEAM.notebook : "[link]"}. The excerpts below are copied from the notebook.`),
   h3("C.1 Cross-validation (Part 2)"),
   ...code(sourceLines("part2_baseline.py", "def cv_evaluate")),
   h3("C.2 Missing values by meaning (Part 3)"),
