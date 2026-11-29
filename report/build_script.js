@@ -27,7 +27,7 @@ const doc = new Document({
     properties: { page: { margin: { top: 1080, right: 1080, bottom: 1080, left: 1080 } } },
     children: [
       new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: "House Price Prediction: video script", font: FONT, size: 32, bold: true })] }),
-      new Paragraph({ spacing: { after: 240 }, children: [new TextRun({ text: `About ${Math.round((words("Member 1") + words("Member 2")) / 125 * 10) / 10} minutes at 125 words per minute. ${nameOf["Member 2"]}: slides ${span("Member 2")} (${words("Member 2")} words). ${nameOf["Member 1"]}: slides ${span("Member 1")} (${words("Member 1")} words).${TEAM ? "" : " Replace [Member 1], [Member 2] and [team name] before recording."}`, font: FONT, size: 24, italics: true })] }),
+      new Paragraph({ spacing: { after: 240 }, children: [new TextRun({ text: `About ${Math.round((words("Member 1") + words("Member 2")) / 140 * 10) / 10} minutes at a normal speaking pace (140 words per minute); time one full run before recording. ${nameOf["Member 2"]}: slides ${span("Member 2")} (${words("Member 2")} words). ${nameOf["Member 1"]}: slides ${span("Member 1")} (${words("Member 1")} words).${TEAM ? "" : " Replace [Member 1], [Member 2] and [team name] before recording."}`, font: FONT, size: 24, italics: true })] }),
       new Table({
         width: { size: widths.reduce((a, b) => a + b, 0), type: WidthType.DXA }, columnWidths: widths,
         rows: [new TableRow({ tableHeader: true, children: ["Slide", "Speaker", "Script"].map((t, i) => cell(t, i, true)) }),
