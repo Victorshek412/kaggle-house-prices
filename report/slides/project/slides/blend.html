@@ -15,5 +15,5 @@
 </div>
 </div>
 </div>
-<aside>[Member 1] Blending only helps when the models make different mistakes. This heatmap shows how similar their errors are. Ridge, Lasso and ElasticNet make almost the same errors, so we kept only Lasso. We blended Lasso, XGBoost, CatBoost and SVR with equal weights, and the CV error dropped to 0.119, better than any single model. We did not tune the weights, because that would only fit the noise.</aside>
+<aside>[Member 1] Blending only helps if the models make different mistakes. This heatmap shows how similar their mistakes are. Ridge, Lasso and ElasticNet are almost identical, so we only kept Lasso. Then we averaged Lasso, XGBoost, CatBoost and SVR, with equal weights. That brought our CV error down to zero point one one nine, better than any single model. We didn't tune the weights, because that would just fit the noise.</aside>
 </section>
