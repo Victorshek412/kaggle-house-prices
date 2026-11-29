@@ -4,7 +4,7 @@ const path = require("path");
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle, ShadingType, AlignmentType } = require("docx");
 const FONT = "Times New Roman";
 // `--private` fills in the names from report/team.json (gitignored; the repository is public):
-// members[0] is Member 1 (slides 8-14) and members[1] is Member 2 (slides 1-7).
+// members[0] is Member 1 (slides 1-7) and members[1] is Member 2 (slides 8-14).
 const TEAM = process.argv.includes("--private") ? JSON.parse(fs.readFileSync(path.join(__dirname, "team.json"), "utf8")) : null;
 const nameOf = { "Member 1": TEAM ? TEAM.members[0].name : "Member 1", "Member 2": TEAM ? TEAM.members[1].name : "Member 2" };
 const fill = (text) => TEAM ? text.replace(/\[team name\]/gi, TEAM.team).replace(/\[(Member [12])\]/g, (_, m) => nameOf[m]) : text;
