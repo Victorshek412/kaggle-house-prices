@@ -160,7 +160,7 @@ const FRONT = [
   new Paragraph({ spacing: { before: 120, after: 120 }, children: [run("House Price Prediction", { bold: true, size: 44 })] }),
   new Paragraph({ spacing: { after: 60 }, children: [run("Kaggle competition: House Prices, Advanced Regression Techniques", { size: 26 })] }),
   new Paragraph({ spacing: { after: 60 }, children: [run(teamLine, { bold: true })] }),
-  new Paragraph({ spacing: { after: 120 }, children: [run("[Course code and name]")] }),
+  new Paragraph({ spacing: { after: 120 }, children: [run("DSAI4204 Data Mining and Data Warehousing")] }),
   rule(),
   h1("Summary"),
   body("Our team entered the Kaggle competition House Prices: Advanced Regression Techniques. The task is to predict the sale prices of 1,459 houses in Ames, Iowa, from 79 features that describe each house. Our final submission scores 0.11624 on the leaderboard, which is rank 257."),
@@ -363,7 +363,7 @@ const BODY = [
     [3800, 3400, 2200]),
   body("Figure 6 shows how strongly the errors of our real models correlate. Ridge, Lasso and ElasticNet correlate at 0.99, so they make almost the same mistakes. The linear models and the boosted trees correlate at about 0.88."),
   ...figure(path.join(V2, "results", "figures", "06_oof_correlation.png"), 6, "Correlation between the models' OOF errors", 460),
-  body("Before looking at any blend score, we fixed a rule: take the best model of each family and keep both boosting models. That gives Lasso, XGBoost, CatBoost and SVR. We average them with equal weights, because weights tuned on the same 1,460 OOF predictions would fit their noise. The blend scores 0.1191 (Table 10). Adding every model except Random Forest makes it worse, because three almost identical linear models then hold three of the six votes."),
+  body("Before looking at any blend score, we fixed a rule: leave out Random Forest, which was much weaker than the rest, take the best model of each remaining family and keep both boosting models. That gives Lasso, XGBoost, CatBoost and SVR. We average them with equal weights, because weights tuned on the same 1,460 OOF predictions would fit their noise. The blend scores 0.1191 (Table 10). Adding every model except Random Forest makes it worse, because three almost identical linear models then hold three of the six votes."),
   ...table(10, "Blends compared after the rule was fixed",
     ["Blend", "CV RMSE"],
     [
@@ -411,7 +411,7 @@ const BODY = [
     [
       ["Our Step 13 blend", "0.11910"],
       ["Stacking: a model learns the blend weights", "0.12260"],
-      ["The first attempt's recipe (Lasso + CatBoost)", "0.12026"],
+      ["Lasso + CatBoost blend", "0.12026"],
       ["Lasso with the first attempt's quality features", "0.12606"],
       ["Our blend with XGBoost averaged over 3 seeds", "0.11911"],
     ],
@@ -423,7 +423,7 @@ const BODY = [
   body("Our final submission, S7, scores 0.11624 and placed us at rank 257 (Appendix A). Over our seven submissions the score fell from 0.14188 to 0.11624 (Table 11), and S7 also beats our first attempt (0.11745). Appendix B lists the CV score of every step."),
   h2("8.2 Best improvement between submissions"),
   body("The brief asks us to \"describe the case your team has obtained the best improvement (not absolute performance)\". Our biggest improvement on Kaggle was from S1 to S2: 0.14188 to 0.13044, a drop of 0.0114 (8.1%). S2 combined three changes, namely predicting the log price, labelling missing values and the new features, and our CV shows that the log target gave most of the gain (−0.0033 of −0.0041 on CV). On Kaggle the same changes gained almost three times as much as on CV; with one score per submission, we cannot tell how much of that is noise (Section 7.1)."),
-  body("We learned the most from S6 to S7 (0.12037 to 0.11624). That gain came from looking at individual errors. We found a blind spot in our CV, worked out why one test house was predicted four times too high and fixed it with one feature (Section 7)."),
+  body("We learned the most from S6 to S7 (0.12037 to 0.11624, a drop of 0.0041). That gain came from looking at individual errors. We found a blind spot in our CV, worked out why one test house was predicted four times too high and fixed it with one feature (Section 7)."),
 
   // 9
   h1("9 Problems Found and How We Responded"),
@@ -482,7 +482,7 @@ const APPX = [
     ],
     [900, 4600, 1600, 2400], ["c", "l", "c", "l"]),
   h1("Appendix C. Code excerpts"),
-  body("Kaggle notebook: [link]. Repository with the notebook and our study notes: [link]. The excerpts below are copied from the notebook."),
+  body("Kaggle notebook: [link]. The excerpts below are copied from the notebook."),
   h3("C.1 Cross-validation (Part 2)"),
   ...code(sourceLines("part2_baseline.py", "def cv_evaluate")),
   h3("C.2 Missing values by meaning (Part 3)"),
