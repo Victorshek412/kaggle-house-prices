@@ -19,5 +19,5 @@
 <p class="lead">Price grows in proportion to size, so on a log scale the relationship becomes a <b>straight line</b> that Ridge can fit.</p>
 </div>
 </div>
-<aside>[Member 2] Then we improved the features one step at a time, with the same Ridge model. Predicting the log price and labelling missing values helped a little. Adding total area and house age did nothing, because a linear model can already add columns together. The big jump was Step 5: taking the log of the 20 skewed area features cut the error by 12%. Price grows in proportion to size, so on a log scale it's a straight line. That's our answer to the first question. Now, over to [Member 1].</aside>
+<aside>[Member 2] Next, we improved the features one step at a time, with the same Ridge model. Predicting the log price and labelling the missing values helped a little. Adding total area and house age didn't help, because Ridge can already add columns by itself. The big jump was Step 5. We took the log of 20 area features, and the error dropped by 12%. Why? Price grows in proportion to size. On a log scale, that becomes a straight line, which Ridge can fit easily. That's our answer to question one. Now, over to [Member 1].</aside>
 </section>

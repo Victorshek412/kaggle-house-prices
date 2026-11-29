@@ -23,5 +23,5 @@
 </div>
 </div>
 </div>
-<aside>[Member 2] To compare ideas fairly, we use five-fold cross-validation, with the same folds every time. Each fold of 292 houses is predicted by a model trained on the other 1,168, so every house is predicted once by a model that's never seen it. To avoid data leakage, filling missing values, scaling and one-hot encoding are redone inside every fold. Guessing the average price gives an error of 0.408, and a simple Ridge model gives 0.155.</aside>
+<aside>[Member 2] To compare ideas fairly, we use five-fold cross-validation. We split the houses into five groups. We train on four groups and test on the fifth, and we do this five times. So every house is predicted by a model that has never seen it. We use the same five groups for every step. We also redo the data cleaning inside each round, so nothing leaks from the test group. Just guessing the average price gives an error of 0.408. A simple Ridge model gets 0.155.</aside>
 </section>

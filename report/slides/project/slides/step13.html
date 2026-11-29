@@ -25,5 +25,5 @@
 </div>
 </div>
 </div>
-<aside>[Member 1] So in Step 13, we kept those two houses in training and added one simple flag for huge houses sold before they were finished. Normal CV can't test this, so we made our own check: hold out one of the two houses, train on everything else, and predict it. Before, we predicted about 4 times the real price. With the flag, it's under 2 times. And for house 2550, our prediction dropped from 643 to 260 thousand, while other houses barely changed.</aside>
+<aside>[Member 1] So in Step 13, we kept those two houses in training. And we added one simple flag: huge houses sold before they were finished. Normal CV can't test this, so we made our own test. We hide one of the two houses, train on everything else, and predict it. Before, we guessed about 4 times the real price. With the flag, it's under 2 times. For house 2550, our guess dropped from 643 to 260 thousand. Other houses barely changed.</aside>
 </section>
