@@ -156,7 +156,7 @@ ax.bar(list(preds), [v / 1000 for v in preds.values()],
 for price in (160, 184.75):
     ax.axhline(price, ls="--", color="red", lw=0.8)
 ax.set(ylabel="predicted price ($1,000)", ylim=(0, 1000),
-       title="Test house Id 2550\nred lines: 524 and 1299 sold for \\$160k, \\$185k")
+       title="Test house Id 2550\nred lines: Id 524 (\\$185k), Id 1299 (\\$160k)")
 ax.tick_params(axis="x", labelsize=6.5)
 save(fig, "f12_id2550.png")
 
